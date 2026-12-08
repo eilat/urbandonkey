@@ -1,0 +1,61 @@
+const WORK = [
+  { f: "brand", title: "משק 52", sub: "מיתוג למשק משפחתי ולשמן זית", thumb: "meshek52-pots.jpg",
+    imgs: ["meshek52-logo.jpg", "meshek52-board.jpg", "meshek52-pots.jpg"] },
+  { f: "web", title: "BullTech", sub: "אתר וקטלוג מוצרים לחברה בתחום הרפתות", thumb: "bulltech.jpg",
+    imgs: ["bulltech.jpg", "bulltech-2.jpg"], link: ["לאתר של BullTech", "https://bulltech.co.il/"] },
+  { f: "brand", title: "צלם של פעם", sub: "לוגו, כרטיס ביקור ושפה לצלם אירועים", thumb: "zalm.jpg",
+    imgs: ["zalm.jpg"] },
+  { f: "web", title: "סוכנות ביטוח", sub: "אפיון ועיצוב של האתר המלא", thumb: "insurance.jpg",
+    imgs: ["insurance.jpg", "insurance-2.jpg"] },
+  { f: "brand", title: "הנקודה ה 12", sub: "לוגו וכרטיס ביקור לעסק של תרבות אירוח", thumb: "nekuda.jpg",
+    imgs: ["nekuda.jpg"] },
+  { f: "web", title: "HealNavigator", sub: "מיתוג, אפיון ועיצוב לאתר מרפאות", thumb: "healnav-site.jpg",
+    imgs: ["healnav-site.jpg", "healnav-brand.jpg"] },
+  { f: "brand", title: "משחק קופסה ממותג", sub: "עיצוב משחק, קלפים ואריזה", thumb: "game.jpg",
+    imgs: ["game.jpg"] },
+  { f: "web", title: "סוכנות שיווק דיגיטלי", sub: "אתר של עמוד אחד", thumb: "agency.jpg",
+    imgs: ["agency.jpg"] },
+  { f: "brand", title: "TDFactor", sub: "לוגו, צבעים וכרטיס ביקור לחברת טכנולוגיה", thumb: "tdfactor.jpg",
+    imgs: ["tdfactor.jpg"] },
+];
+
+const $ = (s, r = document) => r.querySelector(s);
+const grid = $("#grid");
+const dlg = $("#dlg");
+let lastFocus = null;
+
+WORK.forEach((w, i) => {
+  const b = document.createElement("button");
+  b.className = "card";
+  b.type = "button";
+  b.dataset.f = w.f;
+  b.innerHTML = `<img src="img/work/${w.thumb}" alt="" loading="lazy" width="1200" height="900">
+    <span class="meta"><b>${w.title}</b><span>${w.sub}</span></span>`;
+  b.setAttribute("aria-label", `${w.title}: ${w.sub}. לפתיחת העבודה`);
+  b.addEventListener("click", () => open(i, b));
+  grid.append(b);
+});
+
+function open(i, from) {
+  const w = WORK[i];
+  lastFocus = from;
+  $("#dlg-title").textContent = w.title;
+  $("#dlg-sub").textContent = w.sub;
+  const body = $("#dlg-body");
+  body.innerHTML = w.imgs.map(src => `<img src="img/work/${src}" alt="${w.title}" loading="lazy">`).join("");
+  if (w.link) body.insertAdjacentHTML("beforeend", `<a href="${w.link[1]}" target="_blank" rel="noopener">${w.link[0]}</a>`);
+  dlg.showModal();
+}
+$(".close", dlg).addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", () => lastFocus && lastFocus.focus());
+
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c));
+  grid.querySelectorAll(".card").forEach(card => {
+    card.hidden = c.dataset.f !== "all" && card.dataset.f !== c.dataset.f;
+  });
+}));
+
+const msg = encodeURIComponent("היי אילת, הגעתי מהאתר של Urban Donkey ואשמח לשמוע פרטים");
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = `https://wa.me/972524263616?text=${msg}`; a.target = "_blank"; a.rel = "noopener"; });
