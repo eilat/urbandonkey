@@ -6,7 +6,7 @@
 <title>ליווי עיצובי לצוותי מוצר | Urban Donkey | אילת ברייר</title>
 <meta name="claude:search" content="A Hebrew right-to-left page offering ongoing product design support to startups and product teams. It lists engagement plans, the process and common questions, with WhatsApp contact. Same bold black, yellow and teal studio style.">
 <meta name="description" content="ליווי עיצובי שוטף לסטארטאפים ולצוותי מוצר: עיצוב מוצר וממשקים, מערכות עיצוב ואפיון, בהיקף חודשי גמיש.">
-<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&display=swap" rel="stylesheet">
@@ -17,8 +17,8 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Urban Donkey, לדף הבית">
-      <img src="img/logo.svg" alt="" width="34" height="34">
-      <span>URBAN <b>DONKEY</b></span>
+      <span class="donkey" aria-hidden="true"><img class="d-tail" src="img/donkey-tail.png" alt=""><img class="d-body" src="img/donkey-body.png" alt=""><i class="lid lid-l"></i><i class="lid lid-r"></i></span>
+      <span class="word">URBAN <b>DONKEY</b></span>
     </a>
     <nav class="nav" aria-label="ניווט ראשי">
       <a href="#plans">מסלולים</a>
@@ -101,13 +101,19 @@
 </main>
 <footer>
   <div class="wrap">
+    <img class="foot-logo" src="img/logo-full.png" alt="Urban Donkey, Let's Go Make Stuff" width="350" height="230" loading="lazy">
+    <nav class="foot-links" aria-label="קישורים בתחתית העמוד">
+      <a href="accessibility.html">הצהרת נגישות</a>
+      <a href="privacy.html">מדיניות פרטיות</a>
+      <a href="https://eilatbrayer.com" target="_blank" rel="noopener">eilatbrayer.com</a>
+    </nav>
     <span>© Urban Donkey · אילת ברייר</span>
-    <a href="https://eilatbrayer.com" target="_blank" rel="noopener">eilatbrayer.com</a>
   </div>
 </footer>
 <script>
 const msg = encodeURIComponent("היי אילת, הגעתי מעמוד הליווי לצוותי מוצר ואשמח לשמוע פרטים");
 document.querySelectorAll("[data-wa]").forEach(a => { a.href = `https://wa.me/972524263616?text=${msg}`; a.target = "_blank"; a.rel = "noopener"; });
 </script>
+<script src="js/a11y.js"></script>
 </body>
 </html>

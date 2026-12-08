@@ -9,7 +9,7 @@
 <meta property="og:title" content="Urban Donkey | מיתוג, אתרים ועיצוב גרפי לעסקים">
 <meta property="og:description" content="לוגו, מיתוג, אתר, דף נחיתה, תפריט או שלט. עיצוב שעושה לעסק שלך כבוד.">
 <meta property="og:locale" content="he_IL">
-<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&display=swap" rel="stylesheet">
@@ -21,8 +21,8 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Urban Donkey, לראש העמוד">
-      <img src="img/logo.svg" alt="" width="34" height="34">
-      <span>URBAN <b>DONKEY</b></span>
+      <span class="donkey" aria-hidden="true"><img class="d-tail" src="img/donkey-tail.png" alt=""><img class="d-body" src="img/donkey-body.png" alt=""><i class="lid lid-l"></i><i class="lid lid-r"></i></span>
+      <span class="word">URBAN <b>DONKEY</b></span>
     </a>
     <nav class="nav" aria-label="ניווט ראשי">
       <a href="#services">שירותים</a>
@@ -48,7 +48,6 @@
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="sticker"><small>HANDMADE</small>עיצוב מאפס</div>
         <img src="img/work/meshek52-pots.jpg" alt="">
         <img src="img/work/zalm.jpg" alt="">
         <img src="img/work/nekuda.jpg" alt="">
@@ -79,7 +78,7 @@
           <div class="num">03</div>
           <h3>דף נחיתה</h3>
           <p>עמוד אחד ממוקד שמביא פניות: לסדנה, לאירוע, למוצר או לשירות.</p>
-          <ul><li>מסר ברור ומבנה משכנע</li><li>כפתור וואטסאפ וטופס</li><li>מותאם לפרסום ברשתות</li><li>מוכן תוך ימים ספורים</li></ul>
+          <ul><li>מסר ברור ומבנה משכנע</li><li>כפתור וואטסאפ וטופס</li><li>מותאם לפרסום ברשתות</li><li>מוכן לשיתוף בקבוצות</li></ul>
         </article>
         <article class="svc">
           <div class="num">04</div>
@@ -129,7 +128,7 @@
       </div>
       <div class="facts">
         <div class="fact"><b>12+</b><span>שנות ניסיון בעיצוב</span></div>
-        <div class="fact"><b>מאפס</b><span>כל לוגו מצויר ומעוצב במיוחד, בלי תבניות</span></div>
+        <div class="fact"><b>הכול</b><span>מיתוג, אתר ודפוס במקום אחד</span></div>
         <div class="fact"><b>נייד</b><span>כל אתר נבנה קודם כל לטלפון</span></div>
         <div class="fact"><b>ישיר</b><span>עובדים איתי, בלי מתווכים</span></div>
       </div>
@@ -154,7 +153,6 @@
       <h2>שאלות נפוצות</h2>
       <p class="sub">לא מצאתם תשובה? שלחו הודעה, אני עונה בדרך כלל באותו יום.</p>
       <details><summary>כמה זה עולה?</summary><p>תלוי במה שצריך. אחרי שיחה קצרה תקבלו הצעת מחיר מסודרת וסופית, בלי הפתעות בדרך. אפשר להתחיל משירות אחד ולהוסיף בהמשך.</p></details>
-      <details><summary>כמה זמן לוקחת עבודה?</summary><p>דף נחיתה או חומר מודפס: בדרך כלל כמה ימים. לוגו ומיתוג: שבועיים עד שלושה. אתר תדמית: שלושה עד שישה שבועות, לפי הגודל.</p></details>
       <details><summary>צריך דומיין ואחסון לאתר?</summary><p>כן, ואני עוזרת לבחור ולהגדיר הכול. לאתרים פשוטים יש גם אפשרויות אחסון זולות מאוד ואפילו חינמיות.</p></details>
       <details><summary>אוכל לעדכן את האתר לבד?</summary><p>אפשר לבנות את האתר על פלטפורמה שקל לעדכן בה טקסטים ותמונות, ואני מראה איך עושים את זה. ואם מעדיפים, אני מעדכנת בשבילכם.</p></details>
       <details><summary>את עובדת רק עם עסקים מהאזור?</summary><p>ממש לא. רוב העבודה נעשית מרחוק, בוואטסאפ ובשיחות וידאו. עם עסקים קרובים אפשר גם להיפגש.</p></details>
@@ -177,8 +175,13 @@
 
 <footer>
   <div class="wrap">
+    <img class="foot-logo" src="img/logo-full.png" alt="Urban Donkey, Let's Go Make Stuff" width="350" height="230" loading="lazy">
+    <nav class="foot-links" aria-label="קישורים בתחתית העמוד">
+      <a href="accessibility.html">הצהרת נגישות</a>
+      <a href="privacy.html">מדיניות פרטיות</a>
+      <a href="https://eilatbrayer.com" target="_blank" rel="noopener">eilatbrayer.com</a>
+    </nav>
     <span>© Urban Donkey · אילת ברייר</span>
-    <a href="https://eilatbrayer.com" target="_blank" rel="noopener">eilatbrayer.com</a>
   </div>
 </footer>
 
@@ -195,5 +198,6 @@
 </dialog>
 
 <script src="js/site.js"></script>
+<script src="js/a11y.js"></script>
 </body>
 </html>
