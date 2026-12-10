@@ -92,3 +92,30 @@ document.querySelectorAll("[data-wa]").forEach(a => { a.href = `https://wa.me/97
     hero.addEventListener("pointerleave", () => stks.forEach(s => { s.style.removeProperty("--mx"); s.style.removeProperty("--my"); }));
   }
 }
+
+// the last word of the headline keeps retyping itself
+{
+  const el = document.getElementById("rest");
+  const WORDS = ["לנוח.", "לשתות קפה בשקט.", "לישון עד עשר.", "לענות ללקוחות.", "לאכול שקשוקה.", "לשכב כמו חמור.", "לצאת לחופש."];
+  const root = document.documentElement;
+  const still = () => root.classList.contains("a11y-still") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let i = 0;
+  async function loop() {
+    await wait(2600);
+    while (el) {
+      if (still() || document.hidden) { el.textContent = WORDS[0]; el.classList.remove("typing"); i = 0; await wait(1500); continue; }
+      el.classList.add("typing");
+      await wait(1400);
+      let t = el.textContent;
+      while (t.length) { t = t.slice(0, -1); el.textContent = t; await wait(45); }
+      i = (i + 1) % WORDS.length;
+      const next = WORDS[i];
+      await wait(250);
+      for (const ch of next) { t += ch; el.textContent = t; await wait(85); }
+      el.classList.remove("typing");
+      await wait(i === 0 ? 3000 : 1900);
+    }
+  }
+  if (el) loop();
+}

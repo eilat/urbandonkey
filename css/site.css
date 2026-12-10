@@ -290,3 +290,9 @@ html.a11y-still .stk, html.a11y-still .rib-track { animation: none !important; }
   .js .stamp span, .js .pop { opacity: 1 !important; transform: none !important; animation: none !important; }
   .stk, .rib-track { animation: none !important; }
 }
+
+/* typed ending of the headline */
+#rest { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#rest.typing::after { content: ""; display: inline-block; width: .08em; height: .9em; margin-inline-start: .06em; background: var(--yellow); vertical-align: -.08em; animation: caret .8s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+@media (max-width: 620px) { .poster h1 { min-height: 4.1em; } }
