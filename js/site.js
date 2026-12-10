@@ -59,3 +59,36 @@ document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () =
 
 const msg = encodeURIComponent("היי אילת, הגעתי מהאתר של Urban Donkey ואשמח לשמוע פרטים");
 document.querySelectorAll("[data-wa]").forEach(a => { a.href = `https://wa.me/972524263616?text=${msg}`; a.target = "_blank"; a.rel = "noopener"; });
+
+// sticker poster motion
+{
+  const root = document.documentElement;
+  const still = () => root.classList.contains("a11y-still") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SVC = ["<b>מיתוג</b>", "לוגו", "<b>אתרים</b>", "דפי נחיתה", "<b>תפריטים</b>", "שלטים", "<b>תוויות</b>", "פוסטים לרשתות"];
+  const line = [...SVC, ...SVC, ...SVC, ...SVC].map(x => `<span>${x}</span>`).join("<span>✶</span>");
+  document.querySelectorAll(".rib-track").forEach(t => { t.innerHTML = line + "<span>✶</span>" + line; });
+
+  const h1 = document.querySelector(".stamp");
+  if (h1) {
+    h1.querySelectorAll("span").forEach((s, i) => { s.setAttribute("aria-hidden", "true"); s.style.setProperty("--i", i); });
+    requestAnimationFrame(() => h1.classList.add("go"));
+  }
+
+  const pops = document.querySelectorAll(".svc, .step, .fact");
+  pops.forEach((el, i) => { el.classList.add("pop"); el.style.setProperty("--i", i % 4); });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("go"); io.unobserve(e.target); }
+  }), { threshold: .2 });
+  pops.forEach(el => io.observe(el));
+
+  const hero = document.querySelector(".poster");
+  const stks = hero ? hero.querySelectorAll(".stk") : [];
+  if (hero) {
+    hero.addEventListener("pointermove", e => {
+      if (still() || e.pointerType !== "mouse") return;
+      const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      stks.forEach((s, i) => { const d = (i + 1) * 9; s.style.setProperty("--mx", `${-x * d}px`); s.style.setProperty("--my", `${-y * d}px`); });
+    });
+    hero.addEventListener("pointerleave", () => stks.forEach(s => { s.style.removeProperty("--mx"); s.style.removeProperty("--my"); }));
+  }
+}

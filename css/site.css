@@ -231,3 +231,62 @@ html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after { animati
 html.a11y-contrast .btn-y, html.a11y-contrast a.btn-y { color: #000 !important; }
 html.a11y-contrast .btn-o { color: #fff !important; }
 html.a11y-contrast .a11y-panel a { color: #0b5f54 !important; }
+
+/* ---------- sticker poster concept (home hero) ---------- */
+.poster { background: var(--yellow); background-image: none; color: var(--ink); padding: 0; border-bottom: 3px solid var(--ink); }
+.poster .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; padding-block: 64px 120px; }
+.poster .tag { border-color: var(--ink); color: var(--ink); background: #fff; }
+.poster h1 { color: var(--ink); font-size: clamp(40px, 6vw, 76px); }
+.poster h1 span { display: inline-block; }
+.poster .hl { background: var(--ink); color: var(--yellow); padding: 0 .14em; }
+.poster p.lede { color: var(--ink); }
+main { overflow-x: clip; }
+.btn-line { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-line:hover { background: #fff; }
+.poster .btn-ink { box-shadow: 4px 4px 0 #fff; }
+.poster .btn-ink:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #fff; }
+.js .stamp span { opacity: 0; }
+.js .stamp.go span { animation: stamp .5s cubic-bezier(.2, 1.6, .4, 1) both; animation-delay: calc(var(--i) * 90ms); }
+@keyframes stamp { from { opacity: 0; transform: scale(1.6) rotate(-8deg); } to { opacity: 1; transform: none; } }
+
+.stickers { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-bottom: 40px; }
+.stk { width: 100%; aspect-ratio: 1; object-fit: cover; border: 6px solid #fff; box-shadow: 6px 6px 0 var(--ink); background: #fff;
+  transform: translate(var(--mx, 0px), var(--my, 0px)) rotate(var(--r)); transition: transform .25s ease-out;
+  animation: bob 4s ease-in-out infinite alternate; animation-delay: var(--d); }
+.stk:nth-child(2) { margin-top: 44px; }
+.stk:nth-child(3) { margin-top: -30px; }
+@keyframes bob { from { translate: 0 0; } to { translate: 0 -12px; } }
+.stickers .donk { position: absolute; width: 170px; aspect-ratio: 420 / 275; bottom: -24px; left: 50%; transform: translateX(-50%) rotate(-5deg); z-index: 2; }
+.stickers .donk img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.ribbon { position: relative; z-index: 3; background: var(--ink); color: #fff; overflow: hidden; white-space: nowrap; font-weight: 900; font-size: clamp(18px, 2.2vw, 24px); padding: 12px 0; }
+.poster .ribbon { margin: -50px -20px 34px; transform: rotate(-2deg); }
+.ribbon-2 { transform: rotate(1.5deg); margin-inline: -20px; background: var(--teal); color: var(--ink); }
+.rib-track { display: inline-flex; gap: 28px; padding-inline-start: 28px; animation: marquee 30s linear infinite; }
+.ribbon-2 .rib-track { animation-direction: reverse; }
+.rib-track b { color: var(--yellow); }
+.ribbon-2 .rib-track b { color: #fff; }
+@keyframes marquee { to { transform: translateX(50%); } }
+
+/* stamp-in for cards on scroll (only when JS runs and motion is allowed) */
+.js .pop { opacity: 0; transform: scale(1.12) rotate(-3deg); }
+.js .pop.go { opacity: 1; transform: none; transition: opacity .4s, transform .5s cubic-bezier(.2, 1.6, .4, 1); transition-delay: calc(var(--i, 0) * 80ms); }
+.card { transition: transform .2s, box-shadow .2s; }
+.card:nth-child(odd):hover { transform: rotate(-1.5deg) translateY(-4px); box-shadow: 6px 6px 0 var(--teal); }
+.card:nth-child(even):hover { transform: rotate(1.5deg) translateY(-4px); box-shadow: 6px 6px 0 var(--yellow); }
+
+@media (max-width: 960px) {
+  .poster .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 44px 110px; }
+  .stickers { max-width: 520px; }
+}
+@media (max-width: 620px) {
+  .stickers { gap: 12px; max-width: 330px; margin-inline: auto; }
+  .stickers .donk { width: 130px; }
+  .stk { border-width: 4px; }
+}
+html.a11y-still .stamp span, html.a11y-still .pop { opacity: 1 !important; transform: none !important; }
+html.a11y-still .stk, html.a11y-still .rib-track { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .js .stamp span, .js .pop { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .stk, .rib-track { animation: none !important; }
+}
