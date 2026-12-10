@@ -165,14 +165,14 @@ footer a { color: #cfcabe; }
 .top .wrap { min-height: 96px; }
 .brand { position: relative; padding-inline-start: 152px; align-self: stretch; }
 .donkey { position: absolute; inset-inline-start: 0; bottom: -5px; width: 140px; aspect-ratio: 420 / 275;
-  transform: rotate(-5deg); transform-origin: 30% 100%; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+  transform: rotate(-5deg); transform-origin: 30% 100%; transition: transform .6s ease-in-out; }
 .donkey img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .d-tail { transform-origin: 67.4% 32.3%; animation: wag 1.8s ease-in-out infinite alternate; }
 .lid { position: absolute; background: #bcbcbc; border-bottom: 2px solid #111; border-radius: 18% 18% 40% 40%;
   transform: scaleY(0); transform-origin: top; animation: blink 5.5s infinite; }
 .lid-l { left: 14.9%; top: 40.5%; width: 8.1%; height: 12.2%; }
 .lid-r { left: 28.9%; top: 40.9%; width: 8.2%; height: 11.4%; }
-.brand:hover .donkey, .brand:focus-visible .donkey { transform: rotate(-11deg) translateY(-4px) scale(1.06); }
+.brand:hover .donkey, .brand:focus-visible .donkey { transform: rotate(-3deg) translateY(3px); }
 .brand:hover .d-tail, .brand:focus-visible .d-tail { animation-duration: .35s; }
 .brand:hover .lid { animation: blink 1.2s 1; }
 @keyframes wag { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }

@@ -1,6 +1,8 @@
 const WORK = [
   { f: "brand", title: "משק 52", sub: "מיתוג למשק משפחתי ולשמן זית", thumb: "meshek52-pots.jpg",
     imgs: ["meshek52-logo.jpg", "meshek52-board.jpg", "meshek52-pots.jpg"] },
+  { f: "brand", title: "סודות העונה", sub: "אריזות לחבילות טיפוח עונתיות: חורף, קיץ וסתיו", thumb: "box-summer.jpg",
+    imgs: ["box-summer.jpg", "box-winter.jpg", "box-autumn.jpg", "box-label.jpg"] },
   { f: "web", title: "BullTech", sub: "אתר וקטלוג מוצרים לחברה בתחום הרפתות", thumb: "bulltech.jpg",
     imgs: ["bulltech.jpg", "bulltech-2.jpg"], link: ["לאתר של BullTech", "https://bulltech.co.il/"] },
   { f: "brand", title: "צלם של פעם", sub: "לוגו, כרטיס ביקור ושפה לצלם אירועים", thumb: "zalm.jpg",
