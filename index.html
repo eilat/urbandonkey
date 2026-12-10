@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Urban Donkey | מיתוג, אתרים ועיצוב גרפי לעסקים | אילת ברייר</title>
-<meta name="claude:search" content="A Hebrew right-to-left studio website for a graphic and brand designer. Visitors browse services, open a gallery of branding and website work, read how the process works and contact her by WhatsApp. Bold black, yellow and teal poster style, like a small design studio portfolio.">
+<meta name="claude:search" content="A Hebrew right-to-left studio website for a graphic and brand designer. Visitors browse services, open a gallery of branding and website work, read how the process works and contact her by WhatsApp. Bold yellow sticker-poster style with black and teal, animated stamped headline, floating work stickers and a running services ribbon, like a playful design studio portfolio.">
 <meta name="description" content="מיתוג ולוגו, אתרי תדמית, דפי נחיתה ועיצוב גרפי לעסקים קטנים, משקים וצימרים. אילת ברייר, מעצבת עם 12+ שנות ניסיון.">
 <meta property="og:title" content="Urban Donkey | מיתוג, אתרים ועיצוב גרפי לעסקים">
-<meta property="og:description" content="לוגו, מיתוג, אתר, דף נחיתה, תפריט או שלט. עיצוב שעושה לעסק שלך כבוד.">
+<meta property="og:description" content="עובדת קשה כמו חמור, כדי שאתם תוכלו לנוח. לוגו, מיתוג, אתר, דף נחיתה, תפריט או שלט לעסקים קטנים.">
 <meta property="og:locale" content="he_IL">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,24 +37,26 @@
 </header>
 
 <main id="main">
-  <section class="hero" id="top" style="padding:0">
+  <section class="hero poster" id="top">
     <div class="wrap">
-      <div>
+      <div class="hero-copy">
         <span class="tag">מיתוג · אתרים · עיצוב גרפי</span>
-        <h1>עיצוב שעושה<br>לעסק שלך <span class="hl">כבוד</span></h1>
-        <p class="lede">לוגו ומיתוג, אתר תדמית, דף נחיתה, תפריט, שלט או תווית למוצר. לעסקים קטנים, למשקים, לצימרים ולסטודיואים שרוצים להיראות מקצועיים בלי סיבוכים.</p>
+        <h1 class="stamp" aria-label="עובדת קשה כמו חמור, כדי שאתם תוכלו לנוח."><span>עובדת</span> <span>קשה</span> <span>כמו</span> <span>חמור,</span> <span>כדי</span> <span>שאתם</span> <span>תוכלו</span> <span class="hl" id="rest">לנוח.</span></h1>
+        <p class="lede">לוגו, אתר, תוויות, תפריטים ושלטים לעסקים קטנים, משקים וצימרים. בלי פגישות אינסופיות, עם הרבה עבודה. אתם מטפלים בעסק, אני דואגת שהוא ייראה מקצועי.</p>
         <div class="cta">
-          <a class="btn btn-y" data-wa href="https://wa.me/972524263616">שלחו הודעה בוואטסאפ</a>
-          <a class="btn btn-o" href="#work">לעבודות שלי</a>
+          <a class="btn btn-ink" data-wa href="https://wa.me/972524263616">שלחו הודעה בוואטסאפ</a>
+          <a class="btn btn-line" href="#work">לעבודות שלי</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <img src="img/work/meshek52-pots.jpg" alt="">
-        <img src="img/work/zalm.jpg" alt="">
-        <img src="img/work/nekuda.jpg" alt="">
-        <img src="img/work/healnav-brand.jpg" alt="">
+      <div class="stickers" aria-hidden="true">
+        <img class="stk" style="--r:6deg;--d:0s" src="img/work/meshek52-pots.jpg" alt="">
+        <img class="stk" style="--r:-5deg;--d:-1.3s" src="img/work/zalm.jpg" alt="">
+        <img class="stk" style="--r:4deg;--d:-2.6s" src="img/work/nekuda.jpg" alt="">
+        <img class="stk" style="--r:-3deg;--d:-3.4s" src="img/work/healnav-brand.jpg" alt="">
+        <span class="donk"><img class="d-tail" src="img/donkey-tail.png" alt=""><img src="img/donkey-body.png" alt=""><i class="lid lid-l"></i><i class="lid lid-r"></i></span>
       </div>
     </div>
+    <div class="ribbon" aria-hidden="true"><div class="rib-track"></div></div>
   </section>
 
   <section id="services">
@@ -104,13 +107,15 @@
     </div>
   </section>
 
+  <div class="ribbon ribbon-2" aria-hidden="true"><div class="rib-track"></div></div>
+
   <section id="process">
     <div class="wrap">
       <div class="kicker">איך זה עובד</div>
       <h2>שלושה שלבים, בלי כאב ראש</h2>
       <p class="sub">בלי פגישות אינסופיות ובלי מסמכים ארוכים. אתם מכירים את העסק שלכם, אני דואגת שהוא ייראה במיטבו.</p>
       <div class="steps">
-        <div class="step"><div class="n">1</div><h3>מכירים</h3><p>שיחה קצרה בטלפון או בוואטסאפ. מה העסק עושה, למי הוא פונה ומה צריך. אחריה מקבלים הצעת מחיר מסודרת.</p></div>
+        <div class="step"><div class="n">1</div><h3>מכירים</h3><p>שיחה קצרה בוואטסאפ. מה העסק עושה, למי הוא פונה ומה צריך. אחריה מקבלים הצעת מחיר מסודרת.</p></div>
         <div class="step"><div class="n">2</div><h3>מעצבים</h3><p>אני מציגה 2 עד 3 כיוונים, אתם בוחרים, ויחד מדייקים עד שזה מרגיש בדיוק כמו העסק שלכם.</p></div>
         <div class="step"><div class="n">3</div><h3>מוסרים</h3><p>קבצים מוכנים לדפוס ולרשתות, או אתר שעולה לאוויר. ואם צריך משהו בהמשך, אני כאן.</p></div>
       </div>
@@ -165,8 +170,7 @@
       <h2>בואו נעשה משהו יפה</h2>
       <p>ספרו לי בכמה מילים על העסק ומה אתם צריכים, ואחזור אליכם עם כיוון והצעת מחיר.</p>
       <div class="cta">
-        <a class="btn btn-y" data-wa href="https://wa.me/972524263616">וואטסאפ <span dir="ltr">052 4263616</span></a>
-        <a class="btn btn-o" href="mailto:eilatbrayer@gmail.com">eilatbrayer@gmail.com</a>
+        <a class="btn btn-y" data-wa href="https://wa.me/972524263616">שלחו הודעה בוואטסאפ</a>
       </div>
       <p class="small">עונה בדרך כלל בימים א׳ עד ה׳, מתשע בבוקר עד שבע בערב.</p>
     </div>
